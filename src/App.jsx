@@ -1,39 +1,18 @@
 import React from "react";
-import useNavigate from "react-router-dom";
+import { Routes, Route } from "react-router-dom";
 import Signup from "./Signup.jsx";
 import UserProfile from "./UserProfile.jsx";
 import "./App.css";
-import { useState } from "react";
+import Home from "./Home.jsx";
 
-function App() {
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const privateRoute = ({ element }) => {
-    return isAuthenticated ? element : <navigate to="/" />;
-  };
+const App = () => {
   return (
-    <>
-      <form action="/UserProfile" method="post">
-        <div className="login">
-          <input
-            id="email-id"
-            type="text"
-            autoComplete="email-id"
-            placeholder="email-id"
-            required
-          />
-          <input
-            id="password"
-            type="password"
-            autoComplete="current-password"
-            placeholder="password"
-            required
-          />
-          <button>Login</button>
-        </div>
-      </form>
-      new to our website? <a href="/signup">Sign up</a>
-    </>
-  );
+    <Routes>
+      <Route path="/" element={<Home />}/>
+      <Route path="/userprofile" element={<UserProfile/>}/>
+      <Route path="/signup" element={<Signup/>}/>
+    </Routes>
+  )
 }
 
-export default App;
+export default App
